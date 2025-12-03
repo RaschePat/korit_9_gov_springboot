@@ -10,6 +10,7 @@ import org.springframework.web.multipart.MultipartFile;
 import java.util.List;
 import java.util.Map;
 
+@CrossOrigin
 @RestController
 public class RequestDataController2 {
 
@@ -45,6 +46,7 @@ public class RequestDataController2 {
     // POST 요청 데이터 받는 방법 4 - 파일 데이터와 다른 데이터 혼합해서 받는 방법
     @PostMapping(value = "/req/data4", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<?> reqPost4(ReqFormDataDto dto){
+        System.out.println(dto);
         System.out.println(dto.getFile().getOriginalFilename());
         return ResponseEntity.ok().build();
     }
@@ -78,8 +80,10 @@ public class RequestDataController2 {
     // DELETE 요청 데이터 받는 방법
     // ID만 받아와서 삭제함
     @DeleteMapping("/req/data1/{id}")
-    public ResponseEntity<?> reqDelete(@PathVariable int id) {
+    // +추가) delete는 params가 아닌 data로 받아오기 때문에 JSON형태로 보낸다. JSON을 사용할땐 @RequestBody를 사용한다.
+    public ResponseEntity<?> reqDelete(@PathVariable int id, @RequestBody Map<String, Object> data) {
         System.out.println(id);
+        System.out.println(data);
         return ResponseEntity.ok().build();
     }
 }

@@ -3,13 +3,11 @@ package com.korit.springboot.controller;
 import com.korit.springboot.dto.ReqDataDto6;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
 
+@CrossOrigin
 @RestController
 public class RequestDataController1 {
 
@@ -18,6 +16,7 @@ public class RequestDataController1 {
     // GET 요청 파라미터 받는 방법 1
     // 서블릿에서 쓰던 방법
     // 주소에 ? 붙이고 key, value key, value로 넣는다
+//    @CrossOrigin("http://localhost:5173") <-- 해당 주소에 대해 개별적으로 crossOrigin 가능
     @GetMapping("/req/data1")
     public ResponseEntity<Map<String,String>> reqGet1(HttpServletRequest request) {
         String name = request.getParameter("a");
