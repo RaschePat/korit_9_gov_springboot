@@ -7,10 +7,10 @@
 <!--interface를 implements 하면 오버라이드 해야한다-->
 <mapper namespace="com.korit.springboot.mapper.StudyMapper">
     <!-- insert override 하기 -->
+    <!--workbench 안의 컬럼명-->
+    <!--interface 내의 변수-->
     <insert id="insert">
-        <!--workbench 안의 컬럼명-->
         insert into study_tb
-        <!--interface 내의 변수-->
         values (default, #{name}, #{age})
     </insert>
     <!-- resultType이 List가 아니라 String이다. -->
@@ -18,10 +18,19 @@
     <!-- <select id="findAllName" resultType="String">-->
 
     <!-- 기본적으로 많이 사용하는 자료형은 resultType을 생략한다. (객체일때만 사용) -->
-    <select id="findAllName">
+    <select id="findAllName" resultType="string">
         select
             name
         from
             study_tb
     </select>
+    <select id="findAll" resultType="java.util.Map">
+        select
+            study_id as studyId,
+            name,
+            age
+        from
+            study_tb
+    </select>
+
 </mapper>
