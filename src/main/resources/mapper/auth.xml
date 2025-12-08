@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.korit.springboot.mapper.AuthMapper">
+    <resultMap id="authEntity" type="com.korit.springboot.entity.AuthEntity">
+        <id property="userId" column="user_id"/>
+        <result property="username" column="username" />
+        <result property="password" column="password" />
+        <result property="name" column="name" />
+        <result property="email" column="email" />
+    </resultMap>
+    <insert id="insert" useGeneratedKeys="true" keyProperty="userId">
+        insert into auth_tb
+        values (default, #{username}, #{password}, #{name}, #{email})
+    </insert>
+    <select id="findUserByUsername" resultType="authEntity">
+        select
+            user_id,
+            username,
+            password,
+            name,
+            email
+        from
+            auth_tb
+        where
+            username = #{username}
+    </select>
+</mapper>
