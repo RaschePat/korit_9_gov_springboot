@@ -52,21 +52,16 @@ public class SecurityConfig {
 
 
     @Bean
-    // reactive 없는거
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration cors = new CorsConfiguration();
-        // 이 url 주소들(list)로 접속하는 사람 모두 허용하겠다.
-        cors.setAllowedOrigins(List.of("http://localhost:5173","http://localhost:5174"));
-        // 다음 요청들에 대해서만 CrossOrigin을 허용하겠다.
-        cors.setAllowedMethods(List.of("GET","POST","PUT","PATCH","DELETE","OPTIONS"));
-        // 모든 헤더 허용해주겠다.
+        cors.setAllowedOrigins(List.of("http://localhost:5173", "http://localhost:5174"));
+//        cors.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
+        cors.setAllowedMethods(List.of("*"));
         cors.setAllowedHeaders(List.of("*"));
-        // 인증을 할 때, 인증서 (쿠키 등) 허용할 것이냐? (true)
         cors.setAllowCredentials(true);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        // ("/**:모든 요청", CorsConfiguration 객체) -> 모든 url에 다음과 같은 세팅을 적용하겠다.
-        source.registerCorsConfiguration("/**",cors);
+        source.registerCorsConfiguration("/**", cors);
         return source;
     }
 

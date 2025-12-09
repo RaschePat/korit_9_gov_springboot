@@ -3,27 +3,77 @@
     PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.korit.springboot.mapper.AuthMapper">
-    <resultMap id="authEntity" type="com.korit.springboot.entity.AuthEntity">
+    <resultMap id="authResultMap" type="com.korit.springboot.entity.AuthEntity">
         <id property="userId" column="user_id"/>
         <result property="username" column="username" />
         <result property="password" column="password" />
         <result property="name" column="name" />
         <result property="email" column="email" />
+        <collection property="userRoleEntities" resultMap="userRoleResultMap" />
     </resultMap>
-    <insert id="insert" useGeneratedKeys="true" keyProperty="userId">
-        insert into auth_tb
-        values (default, #{username}, #{password}, #{name}, #{email})
+    <resultMap id="userRoleResultMap" type="UserRoleEntity">
+        <id property="userRoleId" column="user_role_id" />
+        <result property="userId" column="urt_user_id" />
+        <result property="roleId" column="urt_role_id" />
+        <association property="roleEntity" resultMap="roleResultMap" />
+    </resultMap>
+    <resultMap id="roleResultMap" type="RoleEntity">
+        <id property="roleId" column="role_id"/>
+        <result property="roleName" column="role_name"/>
+    </resultMap>
+<!--    <insert id="insert" useGeneratedKeys="true" keyProperty="userId">-->
+<!--        insert into auth_tb-->
+<!--        values (default, #{username}, #{password}, #{name}, #{email})-->
+<!--    </insert>-->
+    <insert id="insert" statementType="CALLABLE" parameterType="AuthEntity">
+        {call insert_user_ps(
+            #{username, mode=IN, jdbcType=VARCHAR},
+            #{password, mode=IN, jdbcType=VARCHAR},
+            #{name, mode=IN, jdbcType=VARCHAR},
+            #{email, mode=IN, jdbcType=VARCHAR},
+            #{userId, mode=OUT, jdbcType=INTEGER}
+        )}
     </insert>
-    <select id="findUserByUsername" resultType="authEntity">
+    <select id="findUserByUsername" resultMap="authResultMap">
         select
-            user_id,
-            username,
-            password,
-            name,
-            email
+            at.user_id,
+            at.username,
+            at.password,
+            at.name,
+            at.email,
+
+            urt.user_role_id,
+            urt.user_id as urt_user_id,
+            urt.role_id as urt_role_id,
+
+            rt.role_id,
+            rt.role_name
         from
-            auth_tb
+            auth_tb at
+            left outer join user_role_tb urt on (urt.user_id = at.user_id)
+            left outer join role_tb rt on (rt.role_id = urt.role_id)
         where
-            username = #{username}
+            at.username = #{username}
+    </select>
+    <select id="findUserByUserId" resultMap="authResultMap">
+        select
+            at.user_id,
+            at.username,
+            at.password,
+            at.name,
+            at.email,
+
+            urt.user_role_id,
+            urt.user_id as urt_user_id,
+            urt.role_id as urt_role_id,
+
+            rt.role_id,
+            rt.role_name
+        from
+            auth_tb at
+            left outer join user_role_tb urt on (urt.user_id = at.user_id)
+            left outer join role_tb rt on (rt.role_id = urt.role_id)
+        where
+            at.user_id = #{userId}
     </select>
 </mapper>
