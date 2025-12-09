@@ -1,18 +1,27 @@
 package com.korit.springboot.security;
 
 import com.korit.springboot.entity.AuthEntity;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
 
+@RequiredArgsConstructor
 public class PrincipalUser implements UserDetails {
-    private AuthEntity authEntity;
+    @Getter
+    private final AuthEntity authEntity;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of();
+        return authEntity.getUserRoleEntities()
+                .stream()
+                .map(userRoleEntity ->
+                        new SimpleGrantedAuthority(userRoleEntity.getRoleEntity().getRoleName()))
+                .toList();
     }
 
     @Override

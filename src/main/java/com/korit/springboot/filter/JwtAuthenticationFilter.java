@@ -50,15 +50,13 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             return;
         }
 
-        System.out.println(foundUser);
-
-        PrincipalUser principalUser = null;     // principal: 인증된 사용자 정보
+        PrincipalUser principalUser = new PrincipalUser(foundUser);     // principal: 인증된 사용자 정보
         String password = "";                   // credentials: 비밀번호 (필요없음)
         Collection<? extends GrantedAuthority> authorities = principalUser.getAuthorities();  // authorities: 권한 목록
 
-        UsernamePasswordAuthenticationToken authenticationToken = new UsernamePasswordAuthenticationToken(principalUser, password, authorities);
+        UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(principalUser, password, authorities);
 
-        SecurityContextHolder.getContext().setAuthentication(null);
+        SecurityContextHolder.getContext().setAuthentication(authentication);
 
         filterChain.doFilter(request, response);
     }
