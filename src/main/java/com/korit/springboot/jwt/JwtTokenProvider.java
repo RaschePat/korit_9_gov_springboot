@@ -29,7 +29,7 @@ public class JwtTokenProvider {
 
         return Jwts.builder()
                 .subject("Server Access Token")          // 토큰 제목
-                .issuer("code1218")                      // 발행자
+                .issuer("rasche")                      // 발행자
                 .issuedAt(new Date())                    // 발행 시간
                 .expiration(expiredDate)                 // 만료 시간 (필수!)
                 .claim("userId", authEntity.getUserId()) // 사용자 ID 저장 (필수!)
